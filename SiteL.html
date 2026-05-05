@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Surprise</title>
+    <style>
+        :root {
+            --hot-pink: #ff1493;
+            --soft-pink: #fff0f6;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--white);
+            background-image: 
+                radial-gradient(circle at 20% 10%, rgba(255, 192, 203, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 80% 90%, rgba(255, 20, 147, 0.05) 0%, transparent 40%);
+            font-family: -apple-system, system-ui, sans-serif;
+            color: var(--hot-pink);
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        header { padding: 60px 20px 20px; }
+        h1 { font-size: 1.8rem; font-weight: 200; letter-spacing: 5px; text-transform: uppercase; margin: 0; }
+
+        /* СЕКЦИЯ С ВИДЕО И ОБЛАКОМ */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 60px auto 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+        }
+
+        .video-wrapper {
+            width: 80%;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            z-index: 10;
+            background: #000;
+            position: relative;
+        }
+        video { width: 100%; display: block; }
+
+        /* ИСПРАВЛЕННЫЕ ОВАЛЫ */
+        .oval {
+            background: white;
+            border: 1px solid rgba(255, 20, 147, 0.2);
+            padding: 10px 18px;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 10px 25px rgba(255, 182, 193, 0.2);
+            position: absolute;
+            z-index: 5;
+            border-radius: 50px; /* Чистая форма пилюли */
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Аккуратная расстановка по кругу */
+        .o1 { top: -40px; left: 10%; transform: rotate(-5deg); }
+        .o2 { top: -25px; right: 5%; transform: rotate(3deg); background: var(--soft-pink); }
+        .o3 { top: 25%; left: -10%; transform: rotate(-12deg); }
+        .o4 { top: 50%; right: -15%; transform: rotate(10deg); }
+        .o5 { bottom: 15%; left: -5%; transform: rotate(5deg); }
+        .o6 { bottom: -30px; right: 10%; transform: rotate(-2deg); }
+        .o7 { bottom: -45px; left: 15%; transform: rotate(-5deg); }
+        .o8 { top: 75%; right: -5%; transform: rotate(-8deg); background: var(--soft-pink); }
+        .o9 { top: -10%; left: 45%; transform: translateX(-50%) rotate(2deg); }
+
+        /* ЛЕНТА ФОТО */
+        .photo-stream {
+            margin-top: 80px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 12px 12px 35px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.08);
+            width: 85%;
+            max-width: 320px;
+        }
+        .polaroid img { width: 100%; border-radius: 2px; }
+
+        /* Поочередный наклон */
+        .photo-stream div:nth-child(odd) { transform: rotate(-1.5deg); }
+        .photo-stream div:nth-child(even) { transform: rotate(1.5deg); }
+
+        /* КНОПКА В КОНЦЕ */
+        .footer-action { padding: 80px 20px 120px; }
+        .magic-btn {
+            background: linear-gradient(45deg, #ff1493, #ff69b4);
+            color: white !important;
+            border: none;
+            padding: 20px 45px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 15px 35px rgba(255, 20, 147, 0.3);
+            transition: 0.3s;
+        }
+
+        /* ПОПАП */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background: white;
+            width: 80%;
+            max-width: 380px;
+            padding: 40px 30px;
+            border-radius: 35px;
+            position: relative;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+            animation: modalPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        @keyframes modalPop {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-text { font-size: 1.05rem; line-height: 1.6; margin-bottom: 30px; color: #444; }
+        .close-modal {
+            background: var(--soft-pink);
+            color: var(--hot-pink);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* КОНФЕТТИ */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 3000;
+            animation: fall 3.5s linear forwards;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>With Love</h1>
+    </header>
+
+    <div class="hero-section">
+        <!-- 9 овалов, теперь аккуратно обрамляющих видео -->
+        <div class="oval o1">Самой нежной</div>
+        <div class="oval o2">Сияй всегда!</div>
+        <div class="oval o3">Любим тебя</div>
+        <div class="oval o4">Ты — мечта</div>
+        <div class="oval o5">Счастья!</div>
+        <div class="oval o6">Улыбайся!</div>
+        <div class="oval o7">Лучшая в мире</div>
+        <div class="oval o8">Море цветов</div>
+        <div class="oval o9">Special Day</div>
+
+        <div class="video-wrapper">
+            <video controls playsinline>
+                <source src="video.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <div class="photo-stream">
+        <!-- Ваши 14 фото -->
+        <div class="polaroid"><img src="photo1.jpg" alt=""></div>
+        <div class="polaroid"><img src="photo2.jpg" alt=""></div>
+        <div class="polaroid"><img src="photo3.jpg" alt=""></div>
+        <div class="polaroid"><img src="photo4.jpg" alt=""></div>
+        <div class="polaroid"><img src="photo5.jpg" alt=""></div>
+        <div class="polaroid"><img src="photo6.jpg" alt=""></div>
+        <div class="polaroid"><img src="photo7.jpg" alt=""></div>
+        <div class="polaroid"><img src="photo8.jpg" alt=""></div>
+        <div class="polaroid"><img src="photo9.jpg" alt=""></div>
+        <div class="polaroid"><img src="photo10.jpg" alt=""></div>
+        <div class="polaroid"><img src="photo11.jpg" alt=""></div>
+        <div class="polaroid"><img src="photo12.jpg" alt=""></div>
+        <div class="polaroid"><img src="photo13.jpg" alt=""></div>
+        <div class="polaroid"><img src="photo14.jpg" alt=""></div>
+    </div>
+
+    <div class="footer-action">
+        <button class="magic-btn" onclick="openModal()">ДЛЯ ТЕБЯ ✨</button>
+    </div>
+
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <div class="modal-text">
+                Пусть этот день будет таким же прекрасным, как и ты! <br><br>
+                Мы подготовили это небольшое поздравление, чтобы напомнить, как сильно мы тебя ценим и любим. С днем рождения! ❤️
+            </div>
+            <button class="close-modal" onclick="closeModal()">Закрыть</button>
+        </div>
+    </div>
+
+    <script>
+        function openModal() {
+            document.getElementById('modal').style.display = 'flex';
+            createConfetti();
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        function createConfetti() {
+            const icons = ['🌸', '💖', '✨', '🎈', '❤️', '🌹'];
+            for(let i=0; i<60; i++) {
+                setTimeout(() => {
+                    const p = document.createElement('div');
+                    p.className = 'particle';
+                    p.style.left = Math.random() * 100 + 'vw';
+                    p.style.top = '-5vh';
+                    p.style.fontSize = Math.random() * 20 + 15 + 'px';
+                    p.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+                    
+                    const duration = Math.random() * 2 + 2; 
+                    p.style.animationDuration = duration + 's';
+                    
+                    document.body.appendChild(p);
+                    setTimeout(() => p.remove(), duration * 1000);
+                }, Math.random() * 1500); 
+            }
+        }
+    </script>
+</body>
+</html>
